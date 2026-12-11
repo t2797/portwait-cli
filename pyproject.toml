@@ -1,0 +1,13 @@
+[project]
+name = "portwait-cli"
+version = "0.1.0"
+description = "Wait for a TCP port to accept connections with capped backoff and sqlite history."
+requires-python = ">=3.10"
+authors = [{ name = "Owen Hayes" }]
+license = { text = "MIT" }
+
+[project.scripts]
+portwait = "portwait.cli:main"
+
+[tool.setuptools]
+packages = ["portwait"]
