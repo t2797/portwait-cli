@@ -13,6 +13,7 @@ fixed `sleep 10` is either too short or simply wasteful.
 - The whole run is bounded by `--timeout`; the last sleep is clipped to the deadline.
 - Exit code 0 means the port opened, 1 means timeout, 2 means bad arguments.
 - `--db` records every attempt in sqlite, so repeated runs leave a trail.
+- `--json` prints a single object; `--quiet` drops the human readable line.
 
 ## Usage
 
