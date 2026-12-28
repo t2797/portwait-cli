@@ -62,6 +62,10 @@ class WaitForPortTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             wait_for_port("127.0.0.1", 80, timeout=0)
 
+    def test_rejects_interval_above_cap(self):
+        with self.assertRaises(ValueError):
+            wait_for_port("127.0.0.1", 80, interval=4, cap=2)
+
     def test_next_delay_respects_cap(self):
         self.assertEqual(next_delay(1.0, 2.0), 1.5)
         self.assertEqual(next_delay(1.9, 2.0), 2.0)
